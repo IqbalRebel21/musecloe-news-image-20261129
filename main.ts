@@ -36,6 +36,19 @@ if (bytes.length > 1048576) {
   throw new Error(`entry.png is ${bytes.length} bytes, over the 1 MiB cap`);
 }
 
+// The picture must also end with a whole IEND chunk: 4-byte length 0, the
+// 4 ASCII bytes "IEND", and the fixed CRC 0xAE426082. A file cut short or
+// appended to would pass the header checks above, so refuse it here.
+const trailer = bytes.subarray(bytes.length - 12);
+const iendType = [0x49, 0x45, 0x4e, 0x44]; // "IEND"
+if (
+  trailer.readUInt32BE(0) !== 0 ||
+  !iendType.every((b, i) => trailer[4 + i] === b) ||
+  trailer.readUInt32BE(8) !== 0xae426082
+) {
+  throw new Error('entry.png does not end with a valid IEND chunk');
+}
+
 mkdirSync(outDir, { recursive: true });
 copyFileSync(source, target);
 
