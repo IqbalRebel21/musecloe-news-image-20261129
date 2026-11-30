@@ -1,7 +1,11 @@
-// The World in One Day — Sunday 29 November 2026.
+// The World in One Day — Sunday 29 November 2026 (REBUILT 30 Nov 2026).
 //
 // Entry for the make.fun bounty "Sum up 29 November's world news in one
-// image". The front page is drawn by a Python/PIL script (kept outside this
+// image". Rebuilt with the winner template from the deep-learning notes:
+// 44 stories, 11 regions, 20 fields — 3 lead cards with WHY IT MATTERS,
+// 10 grid cards, a 31-item ALSO ON list, a UTC timeline, a numbers strip,
+// a world map with pins computed from real lon/lat, and a DATE CHECK strip.
+// The front page is drawn by a Python/PIL script (kept outside this
 // repository) and shipped here as entry.png; this program copies it to the
 // output folder the grader reads. Node 22, standard library only, no network.
 //
